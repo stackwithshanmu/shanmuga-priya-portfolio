@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* `dark:` utilities apply when <html> has the "dark" class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand palette (fixed) + fonts */
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --color-navy: #14213d;
+  --color-navy-deep: #0e1830;
+  --color-navy-soft: #1d2d52;
+  --color-cream: #f4eded;
+  --color-coral: #ff6b5b;
+  --color-coral-deep: #b83a2c; /* coral shade for text on cream (WCAG AA) */
+}
+
+/* Semantic colours that switch with the theme */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+}
+
+/* Light mode: cream background, navy text */
+:root {
+  --bg: #f4eded;
+  --surface: #ebe1e1;
+  --raised: #fbf8f8;
+  --ink: #14213d;
+  --muted: rgb(20 33 61 / 0.74);
+  --accent: #b83a2c;
+  --line: rgb(20 33 61 / 0.14);
+  --blob: rgb(20 33 61 / 0.10);
+  color-scheme: light;
+}
+
+/* Dark mode (default): navy background, cream text */
+.dark {
+  --bg: #14213d;
+  --surface: #0e1830;
+  --raised: #1b2a4c;
+  --ink: #f4eded;
+  --muted: rgb(244 237 237 / 0.68);
+  --accent: #ff6b5b;
+  --line: rgb(244 237 237 / 0.12);
+  --blob: rgb(29 45 82 / 0.85);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-size: 16.5px;
+    line-height: 1.65;
+    overflow-x: clip;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: var(--color-coral);
+    color: var(--color-navy);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img { max-width: 100%; }
+}
+
+/* Hide the native cursor only while the custom cursor is active */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+/* Section spacing helper */
+.section {
+  @apply relative px-5 py-24 sm:px-8 md:py-32;
+  overflow-x: clip; /* keeps slide-in animations from widening the page */
+}
+.container-x {
+  @apply mx-auto w-full max-w-6xl;
+}
+
+/* Rotating coral ring around the hero photo */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.ring-spin { animation: spin-slow 14s linear infinite; }
+
+/* Blinking caret for the typing line */
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 1s steps(1) infinite; }
+
+/* Preloader "SP" stroke drawing */
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fill-in { to { fill-opacity: 1; } }
+.draw-text {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  fill-opacity: 0;
+  animation: draw 1.2s cubic-bezier(.65,0,.35,1) forwards, fill-in 0.5s 1s ease forwards;
+}
+
+/* Subtle dotted grid used behind the hero */
+.dot-grid {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* Section heading "lights up" when the paper plane reaches it
+   (Journey.jsx sets data-lit="true" on the <section>) */
+.lit-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(.22,1,.36,1);
+}
+.lit-glow {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(closest-side, rgb(255 107 91 / 0.35), transparent);
+}
+[data-lit="true"] .lit-bar { transform: scaleX(1); }
+[data-lit="true"] .lit-glow { opacity: 1; }
+
+/* Skill hover bar: fills to --lvl (0–1) */
+.skill-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(.22,1,.36,1);
+}
+.group:hover .skill-bar,
+.group:focus-within .skill-bar { transform: scaleX(var(--lvl, 1)); }
+
+/* Download icon: the arrow drops on hover */
+@keyframes drop {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(3px); }
+}
+.group:hover .dl-arrow { animation: drop 0.9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-spin, .caret { animation: none; }
+  .lit-bar { transform: scaleX(1); }
+  .lit-glow { opacity: 1; }
+  .group:hover .dl-arrow { animation: none; }
+  .draw-text { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
+  html { scroll-behavior: auto; }
+}
