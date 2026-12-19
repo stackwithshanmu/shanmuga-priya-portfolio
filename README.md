@@ -87,19 +87,16 @@ Until you do this, the **Send** button opens the visitor's email app with the me
 
 The site is live on Vercel at **https://shanmuga-priya.vercel.app** (project `shanmuga-priya`).
 
-To publish a change:
+Vercel is connected to this GitHub repository, so publishing a change is just a push:
 
 ```bash
 git add .
 git commit -m "Update projects"
 git push
-npx vercel deploy --prod --yes
 ```
 
-The last line uploads the new version. It isn't needed once the Vercel project is connected
-to this GitHub repository (Vercel → Account Settings → Authentication → GitHub, then
-Project → Settings → Git); after that every `git push` redeploys automatically.
-Build settings live in `vercel.json`.
+Vercel builds and publishes it within about a minute; check the Deployments tab of the
+`shanmuga-priya` project on vercel.com if something looks off. Build settings live in `vercel.json`.
 
 ### Share preview and search
 
