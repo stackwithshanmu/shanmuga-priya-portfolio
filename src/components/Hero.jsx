@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
-import { ArrowDown, Download, GraduationCap } from 'lucide-react'
+import { ArrowDown, Download } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6'
 import { profile, socials } from '../data/portfolio'
 import Magnetic from './ui/Magnetic'
@@ -112,65 +112,69 @@ function HeroBackground({ mx, my }) {
   )
 }
 
-/* ---------- Photo: rounded 4:5 studio portrait card with glass badges ---------- */
-function GlassBadge({ icon, title, subtitle, className, float, mx, my, depth }) {
-  const reduce = useReducedMotion()
-  // badges drift further than the card (parallax)
-  const px = useTransform(mx, [-1, 1], [-depth, depth])
-  const py = useTransform(my, [-1, 1], [-depth, depth])
+/* ---------- Photo card with twinkling sparkles ---------- */
+// 4-pointed star; `cluster` adds two small stars beside it
+function Sparkle({ size, cluster }) {
+  const star = 'M12 0C12.9 7.1 16.9 11.1 24 12C16.9 12.9 12.9 16.9 12 24C11.1 16.9 7.1 12.9 0 12C7.1 11.1 11.1 7.1 12 0Z'
   return (
-    <motion.div
-      className={`absolute z-10 ${className}`}
-      style={reduce ? undefined : { x: px, y: py }}
-      initial={{ opacity: 0, scale: 0.6 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.95, type: 'spring', stiffness: 260, damping: 18 }}
-    >
-      <motion.div
-        animate={reduce ? undefined : { y: [0, -8, 0] }}
-        transition={{ duration: 4, delay: float, repeat: Infinity, ease: 'easeInOut' }}
-        className="flex max-w-[15.5rem] items-center gap-3 rounded-xl border border-cream/10 bg-[rgba(14,24,48,0.85)] px-3.5 py-2.5 shadow-[0_12px_30px_rgba(0,0,0,0.3)] backdrop-blur-md"
-      >
-        {icon}
-        <div className="min-w-0">
-          <p className="text-[13px] font-semibold leading-tight text-cream">{title}</p>
-          <p className="mt-0.5 text-[11px] leading-tight text-cream/70">{subtitle}</p>
-        </div>
-      </motion.div>
-    </motion.div>
+    <svg width={size} height={size} viewBox={cluster ? '0 0 40 40' : '0 0 24 24'} fill="currentColor" aria-hidden="true">
+      {cluster ? (
+        <>
+          <path d={star} transform="translate(4 10)" />
+          <path d={star} transform="translate(27 2) scale(0.42)" />
+          <path d={star} transform="translate(29 28) scale(0.3)" />
+        </>
+      ) : (
+        <path d={star} />
+      )}
+    </svg>
   )
 }
 
+// cream sparkles vanish on the light background, so they turn deep coral there
+const CREAM = 'text-coral-deep dark:text-cream'
+// placed on the card's edges and corners so they never cover the face
+const sparkles = [
+  { pos: '-left-[5%] -top-[4%]', size: 34, color: 'text-coral', cluster: true, dur: 2.6, delay: 0.2 },
+  { pos: '-right-[4%] top-[4%]', size: 22, color: CREAM, dur: 2.2, delay: 1.1, spin: true },
+  { pos: '-left-[5%] top-[52%]', size: 18, color: CREAM, dur: 2.9, delay: 0.6 },
+  { pos: '-left-[3%] -bottom-[3%]', size: 26, color: 'text-coral', dur: 2.4, delay: 1.6, spin: true },
+  { pos: '-right-[5%] bottom-[8%]', size: 30, color: CREAM, cluster: true, dur: 2.8, delay: 0.9 },
+  { pos: 'right-[18%] -top-[6%]', size: 14, color: 'text-coral', dur: 2.1, delay: 1.9 },
+]
+
+/* The original photo (background changed to white), shown whole in a rounded card */
 function Portrait({ mx, my }) {
   const reduce = useReducedMotion()
   const [failed, setFailed] = useState(false)
-  // gentle 3D tilt, at most 6deg
-  const rotateY = useTransform(mx, [-1, 1], [-6, 6])
-  const rotateX = useTransform(my, [-1, 1], [6, -6])
-  const cx = useTransform(mx, [-1, 1], [-5, 5])
-  const cy = useTransform(my, [-1, 1], [-5, 5])
+  // parallax: sparkles move more than the photo card
+  const cardX = useTransform(mx, [-1, 1], [-6, 6])
+  const cardY = useTransform(my, [-1, 1], [-5, 5])
+  const sparkX = useTransform(mx, [-1, 1], [-16, 16])
+  const sparkY = useTransform(my, [-1, 1], [-12, 12])
 
   return (
-    <div className="relative mx-auto w-full max-w-[360px] xl:max-w-[420px]" style={{ perspective: 1200 }}>
-      <motion.div
-        initial={{ opacity: 0, y: 40, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
-      >
+    <div className="relative mx-auto w-[min(90vw,100%)] max-w-[420px]">
+      <motion.div style={reduce ? undefined : { x: cardX, y: cardY }}>
         <motion.div
-          style={reduce ? undefined : { rotateX, rotateY, x: cx, y: cy, transformStyle: 'preserve-3d' }}
-          className="relative aspect-[4/5] overflow-hidden rounded-[24px] border border-cream/[0.08] bg-[#FFB4AA] shadow-[0_30px_60px_rgba(0,0,0,0.35)]"
+          className="relative aspect-[873/1140] overflow-hidden rounded-[32px] border border-line bg-white shadow-[0_30px_60px_-24px_rgba(20,33,61,0.35)] dark:shadow-[0_34px_64px_-24px_rgba(0,0,0,0.65)]"
+          initial={{ opacity: 0, scale: 0.92, y: 40 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
         >
           {!failed ? (
-            <img
-              src={profile.photoCutout || profile.photo}
-              alt={`Portrait of ${profile.name}`}
-              width="420"
-              height="525"
-              fetchPriority="high"
-              onError={() => setFailed(true)}
-              className="h-full w-full object-cover object-[center_top]"
-            />
+            <picture>
+              <source srcSet={profile.photoWebp} type="image/webp" />
+              <img
+                src={profile.photo}
+                alt={`Portrait of ${profile.name}`}
+                width="873"
+                height="1140"
+                fetchPriority="high"
+                onError={() => setFailed(true)}
+                className="h-full w-full object-cover object-top"
+              />
+            </picture>
           ) : (
             <div className="grid h-full w-full place-items-center bg-gradient-to-br from-navy-soft to-navy-deep">
               <span className="font-display text-8xl font-semibold italic text-cream/90">{profile.initials}</span>
@@ -179,37 +183,32 @@ function Portrait({ mx, my }) {
         </motion.div>
       </motion.div>
 
-      {/* top-left: education */}
-      <GlassBadge
-        className="-left-2 -top-4 sm:-left-10 sm:top-[9%] lg:-left-6 xl:-left-10"
-        float={0}
-        depth={12}
-        mx={mx}
-        my={my}
-        icon={
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-coral text-navy">
-            <GraduationCap size={17} aria-hidden="true" />
-          </span>
-        }
-        title={profile.heroBadge.education}
-        subtitle={profile.heroBadge.college}
-      />
-      {/* bottom-right: availability */}
-      <GlassBadge
-        className="-right-2 bottom-[8%] sm:-right-10 lg:-right-3 xl:-right-10"
-        float={2}
-        depth={16}
-        mx={mx}
-        my={my}
-        icon={
-          <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22c55e] opacity-70 motion-reduce:animate-none" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#22c55e]" />
-          </span>
-        }
-        title="Open to work"
-        subtitle="Software Developer & AI Engineer"
-      />
+      {/* sparkles */}
+      <motion.div className="pointer-events-none absolute inset-0" style={reduce ? undefined : { x: sparkX, y: sparkY }} aria-hidden="true">
+        {sparkles.map((sp, i) => (
+          <motion.span
+            key={i}
+            className={`absolute ${sp.pos} ${sp.color}`}
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 1.1 + i * 0.12, type: 'spring', stiffness: 320, damping: 14 }}
+          >
+            <motion.span
+              className="block"
+              animate={reduce ? undefined : { scale: [0.8, 1.1, 0.8], opacity: [0.5, 1, 0.5], ...(sp.spin ? { rotate: [0, 360] } : {}) }}
+              transition={{
+                duration: sp.dur,
+                delay: sp.delay,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                ...(sp.spin ? { rotate: { duration: 14, repeat: Infinity, ease: 'linear' } } : {}),
+              }}
+            >
+              <Sparkle size={sp.size} cluster={sp.cluster} />
+            </motion.span>
+          </motion.span>
+        ))}
+      </motion.div>
     </div>
   )
 }
@@ -244,7 +243,7 @@ export default function Hero() {
     >
       <HeroBackground mx={smx} my={smy} />
 
-      <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
+      <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
         <div className="order-2 lg:order-1">
           <motion.p {...fade(0.15)} className="mb-3 font-mono text-sm text-accent">{'// hello world, I’m'}</motion.p>
 

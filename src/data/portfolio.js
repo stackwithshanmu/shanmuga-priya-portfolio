@@ -17,14 +17,12 @@ export const profile = {
   intro: 'Final-year IT student building responsive web apps and AI-powered tools.',
   location: 'Theni, Tamil Nadu, India',
   email: 'shanmugapriyas0905@gmail.com',
-  photo: asset('profile.jpg'),
-  photoCutout: asset('profile-cutout.webp'), // same photo, background removed (hero card)
-  resume: asset('Shanmuga_Priya_S_Resume.pdf'), // replace public/Shanmuga_Priya_S_Resume.pdf
+  photo: asset('profile.jpg'), // original photo, background changed to white
+  photoWebp: asset('profile.webp'), // same photo, smaller file (used when the browser supports it)
+  resume: asset('Shanmuga_Priya_S_Resume.pdf'), // web copy: phone number removed
   resumeFileName: 'Shanmuga_Priya_S_Resume.pdf',
   // Optional image of the résumé's first page, shown on phones instead of the PDF preview
-  resumeThumb: asset('resume-thumb.png'),
-  // glass badges on the hero photo
-  heroBadge: { education: 'B.Sc. IT · CGPA 8.7', college: 'Nadar Saraswathi College' },
+  resumeThumb: asset('resume-thumb.jpg'),
   available: 'Open to Software Developer & AI Engineer roles',
 }
 
@@ -49,8 +47,6 @@ export const about = {
     "Hi! I'm a final-year Information Technology student with a strong foundation in Python, JavaScript, MySQL and web development.",
     'I build responsive web apps with Django, React and JavaScript, and AI-powered tools using the Gemini API. I enjoy breaking down hard problems, leading small teams and collaborating to ship things that actually work.',
   ],
-  // Animated "From A → B → C" line in the About section
-  path: ['NEET prep', 'IT', 'AI'],
   learning: 'Right now I’m going deeper into LangChain, RAG pipelines and LangGraph for building AI agents, and sharpening my DSA every day.',
   // `value` is animated as a count-up; `decimals` controls 8.7 vs 8
   stats: [

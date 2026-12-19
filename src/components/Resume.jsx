@@ -107,7 +107,8 @@ function SummaryCard() {
   const rows = [
     { Icon: GraduationCap, label: 'Degree', value: degree?.degree, extra: degree?.score },
     { Icon: Briefcase, label: 'Internship', value: job ? `${job.role}, ${job.company}` : null, extra: job?.period },
-    { Icon: Award, label: 'TCS NQT', value: nqt ? nqt.detail.replace(' overall score', '') : null, extra: nqt ? 'Overall score' : null },
+    // first percentage in the certificate detail, e.g. "74.08%"
+    { Icon: Award, label: 'TCS NQT', value: nqt ? (nqt.detail.match(/[\d.]+%/) || [nqt.detail])[0] : null, extra: nqt ? `Overall score · ${nqt.date}` : null },
   ].filter((r) => r.value)
 
   return (

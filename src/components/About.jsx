@@ -5,41 +5,6 @@ import SectionHeading from './ui/SectionHeading'
 import Reveal, { staggerParent, fadeUpChild } from './ui/Reveal'
 import CountUp from './ui/CountUp'
 
-// "From NEET prep → IT → AI": words appear in turn, each arrow draws in between them
-function PathLine({ steps }) {
-  const item = {
-    hidden: { opacity: 0, y: 10 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-  }
-  const arrow = {
-    hidden: { scaleX: 0, opacity: 0 },
-    show: { scaleX: 1, opacity: 1, transition: { duration: 0.45, ease: [0.65, 0, 0.35, 1] } },
-  }
-  return (
-    <motion.p
-      className="flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-2xl text-ink sm:text-3xl"
-      aria-label={`From ${steps.join(' to ')}`}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.8 }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.35 } } }}
-    >
-      <motion.span variants={item} aria-hidden="true" className="font-mono text-sm text-muted">From</motion.span>
-      {steps.map((s, i) => (
-        <span key={s} className="contents" aria-hidden="true">
-          {i > 0 && (
-            <motion.span variants={arrow} className="flex origin-left items-center text-accent">
-              <span className="h-[2px] w-8 rounded-full bg-current sm:w-12" />
-              <svg viewBox="0 0 10 10" className="-ml-1 h-3 w-3"><path d="M2 1 L8 5 L2 9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </motion.span>
-          )}
-          <motion.span variants={item} className={i === steps.length - 1 ? 'italic text-accent' : ''}>{s}</motion.span>
-        </span>
-      ))}
-    </motion.p>
-  )
-}
-
 export default function About() {
   return (
     <section id="about" className="section bg-surface" aria-labelledby="about-title">
@@ -51,12 +16,6 @@ export default function About() {
               <Reveal key={i} delay={i * 0.1}><p className="max-w-[62ch]">{p}</p></Reveal>
             ))}
           </div>
-
-          {about.path && (
-            <div className="mt-9">
-              <PathLine steps={about.path} />
-            </div>
-          )}
 
           {/* Currently learning callout */}
           <Reveal delay={0.2} className="mt-9">
