@@ -9,11 +9,7 @@
     <meta name="theme-color" content="#14213D" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!--
-      Open Graph (LinkedIn / WhatsApp share preview).
-      LinkedIn needs ABSOLUTE urls: replace SITE_URL below with your live address
-      (e.g. https://stackwithshanmu.github.io/ or https://your-site.vercel.app/).
-    -->
+    <!-- Open Graph (LinkedIn / WhatsApp share preview). Needs absolute urls. -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Shanmuga Priya S | Software Developer & AI Engineer" />
     <meta property="og:description" content="Final-year IT student building full-stack web apps and AI-powered tools." />
@@ -21,6 +17,21 @@
     <link rel="canonical" href="https://shanmuga-priya.vercel.app/" />
     <meta property="og:image" content="https://shanmuga-priya.vercel.app/profile.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Who this site is about, in the format search engines read -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shanmuga Priya S",
+        "url": "https://shanmuga-priya.vercel.app/",
+        "image": "https://shanmuga-priya.vercel.app/profile.jpg",
+        "jobTitle": "Software Developer & AI Engineer",
+        "description": "Final-year IT student building full-stack web apps and AI-powered tools.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Theni", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
+        "sameAs": ["https://www.linkedin.com/in/shanmuga-priya-s2609", "https://github.com/stackwithshanmu"]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
