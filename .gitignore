@@ -4,3 +4,6 @@ dist
 .env.local
 _old
 LINKEDIN_POST.md
+
+.vercel
+.env*
