@@ -85,52 +85,28 @@ Until you do this, the **Send** button opens the visitor's email app with the me
 
 ## 4. Deploy
 
-### Option A: Vercel (easiest, recommended)
+The site is live on Vercel at **https://shanmuga-priya.vercel.app** (project `shanmuga-priya`).
 
-1. Push this project to a GitHub repository (see step 1 of Option B).
-2. Go to https://vercel.com → **Sign up with GitHub**.
-3. **Add New → Project** → pick your repository → **Deploy**. (Vite is detected automatically.)
-4. Your site is live at `https://<project-name>.vercel.app`. Every `git push` redeploys it.
+To publish a change:
 
-### Option B: GitHub Pages (free, via GitHub Actions)
-
-1. **Create the repo.** On GitHub create a new **public** repository.
-   - Name it **`stackwithshanmu.github.io`** to get the short address `https://stackwithshanmu.github.io/`, or
-   - use any name (e.g. `portfolio`) → address becomes `https://stackwithshanmu.github.io/portfolio/`.
-
-2. **Push the code** (run in this folder):
-   ```bash
-   git init
-   git add .
-   git commit -m "Portfolio: first version"
-   git branch -M main
-   git remote add origin https://github.com/stackwithshanmu/REPO-NAME.git
-   git push -u origin main
-   ```
-
-3. **Turn on Pages.** In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-
-4. **Wait for the deploy.** Open the **Actions** tab and watch "Deploy to GitHub Pages" finish (about 1 minute).
-   The workflow in `.github/workflows/deploy.yml` builds the site and sets the correct base path automatically.
-
-5. Updating later is just:
-   ```bash
-   git add .
-   git commit -m "Update projects"
-   git push
-   ```
-
-### After deploying: fix the share preview
-
-LinkedIn needs absolute URLs for the preview image. In **`index.html`**, update the two lines below
-to your live address (they currently assume `https://stackwithshanmu.github.io/`):
-
-```html
-<meta property="og:url"   content="https://YOUR-LIVE-URL/" />
-<meta property="og:image" content="https://YOUR-LIVE-URL/profile.jpg" />
+```bash
+git add .
+git commit -m "Update projects"
+git push
+npx vercel deploy --prod --yes
 ```
 
-Then check it with LinkedIn's Post Inspector: https://www.linkedin.com/post-inspector/
+The last line uploads the new version. It isn't needed once the Vercel project is connected
+to this GitHub repository (Vercel → Account Settings → Authentication → GitHub, then
+Project → Settings → Git); after that every `git push` redeploys automatically.
+Build settings live in `vercel.json`.
+
+### Share preview and search
+
+`index.html` holds the share preview (`og:url`, `og:image`, both absolute URLs), the canonical
+address, the Google Search Console verification tag (keep it) and the profile data search engines read.
+`public/sitemap.xml` and `public/robots.txt` point Google at the site.
+Check the LinkedIn preview with https://www.linkedin.com/post-inspector/
 
 ---
 
@@ -153,7 +129,6 @@ src/
   hooks/                theme, active section, pointer detection
   lib/scroll.js         Lenis smooth-scroll helper
   App.jsx, main.jsx, index.css (theme colours + fonts)
-.github/workflows/deploy.yml   GitHub Pages deploy
 vercel.json                    Vercel config
 ```
 

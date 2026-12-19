@@ -7,7 +7,7 @@
  */
 
 // Files in /public are served from the site root. BASE_URL keeps
-// them working on GitHub Pages sub-paths too — don't remove it.
+// them working if the site is ever hosted under a sub-path.
 const asset = (file) => `${import.meta.env.BASE_URL}${file}`
 
 export const profile = {
