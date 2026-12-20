@@ -4,18 +4,38 @@
 /* `dark:` utilities apply when <html> has the "dark" class */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Brand palette (fixed) + fonts */
+/* Two palettes: Plum & Marigold (default) and Ocean Navy & Mint.
+   The palette button in the navbar (two clicks) sets data-palette="ocean" on
+   <html>; --journey then fades 0 → 1 and every colour blends across.
+   Format: color-mix(in oklch, <plum & marigold>, <ocean & mint> <journey>).
+   oklch keeps the accent bright mid-fade (gold → lime → mint); the near-white
+   light backgrounds use oklab, as oklch loses their hue and turns them pink. */
+@property --journey {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+html { transition: --journey 0.9s cubic-bezier(.4, 0, .2, 1); }
+html[data-palette="ocean"] { --journey: 1; }
+@media (prefers-reduced-motion: reduce) {
+  html { transition: none; }
+}
+
+/* Brand palette + fonts */
 @theme {
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 
-  --color-navy: #14213d;
-  --color-navy-deep: #0e1830;
-  --color-navy-soft: #1d2d52;
-  --color-cream: #f4eded;
-  --color-coral: #ff6b5b;
-  --color-coral-deep: #b83a2c; /* coral shade for text on cream (WCAG AA) */
+  --color-plum: color-mix(in oklch, #1C1233, #0B1E33 calc(var(--journey, 0) * 100%));
+  --color-plum-deep: color-mix(in oklch, #130C25, #071526 calc(var(--journey, 0) * 100%));
+  --color-plum-soft: color-mix(in oklch, #2A1D4A, #16324F calc(var(--journey, 0) * 100%));
+  --color-pearl: color-mix(in oklab, #F8F3EA, #EEF6F8 calc(var(--journey, 0) * 100%));
+  --color-gold: color-mix(in oklch, #FFB238, #5EEAD4 calc(var(--journey, 0) * 100%));
+  /* accent shade for text on light backgrounds (WCAG AA all along the blend) */
+  --color-gold-deep: color-mix(in oklch, #9A4A00, #0F6E63 calc(var(--journey, 0) * 100%));
+  /* second glow colour */
+  --color-orchid: color-mix(in oklch, #C084FC, #3B82F6 calc(var(--journey, 0) * 100%));
 }
 
 /* Semantic colours that switch with the theme */
@@ -29,29 +49,29 @@
   --color-line: var(--line);
 }
 
-/* Light mode: cream background, navy text */
+/* Light mode: pearl background, plum text (mint-tinted light, navy text further down) */
 :root {
-  --bg: #f4eded;
-  --surface: #ebe1e1;
-  --raised: #fbf8f8;
-  --ink: #14213d;
-  --muted: rgb(20 33 61 / 0.74);
-  --accent: #b83a2c;
-  --line: rgb(20 33 61 / 0.14);
-  --blob: rgb(20 33 61 / 0.10);
+  --bg: var(--color-pearl);
+  --surface: color-mix(in oklab, #EFE6D8, #E0ECEF calc(var(--journey, 0) * 100%));
+  --raised: color-mix(in oklab, #FFFCF6, #FFFFFF calc(var(--journey, 0) * 100%));
+  --ink: var(--color-plum);
+  --muted: color-mix(in srgb, var(--ink) 74%, transparent);
+  --accent: var(--color-gold-deep);
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --blob: color-mix(in srgb, var(--color-orchid) 14%, transparent);
   color-scheme: light;
 }
 
-/* Dark mode (default): navy background, cream text */
+/* Dark mode (default): plum background, pearl text (ocean navy, mint further down) */
 .dark {
-  --bg: #14213d;
-  --surface: #0e1830;
-  --raised: #1b2a4c;
-  --ink: #f4eded;
-  --muted: rgb(244 237 237 / 0.68);
-  --accent: #ff6b5b;
-  --line: rgb(244 237 237 / 0.12);
-  --blob: rgb(29 45 82 / 0.85);
+  --bg: var(--color-plum);
+  --surface: var(--color-plum-deep);
+  --raised: color-mix(in oklch, #261A42, #132B45 calc(var(--journey, 0) * 100%));
+  --ink: var(--color-pearl);
+  --muted: color-mix(in srgb, var(--ink) 68%, transparent);
+  --accent: var(--color-gold);
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --blob: color-mix(in srgb, var(--color-orchid) 38%, transparent);
   color-scheme: dark;
 }
 
@@ -73,11 +93,11 @@
     letter-spacing: -0.015em;
   }
   ::selection {
-    background: var(--color-coral);
-    color: var(--color-navy);
+    background: var(--color-gold);
+    color: var(--color-plum);
   }
   :focus-visible {
-    outline: 2px solid var(--color-coral);
+    outline: 2px solid var(--color-gold);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -99,7 +119,7 @@ html.custom-cursor * {
   @apply mx-auto w-full max-w-6xl;
 }
 
-/* Rotating coral ring around the hero photo */
+/* Rotating gold ring around the hero photo */
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .ring-spin { animation: spin-slow 14s linear infinite; }
 
@@ -134,7 +154,7 @@ html.custom-cursor * {
 .lit-glow {
   opacity: 0;
   transition: opacity 0.6s ease;
-  background: radial-gradient(closest-side, rgb(255 107 91 / 0.35), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-gold) 35%, transparent), transparent);
 }
 [data-lit="true"] .lit-bar { transform: scaleX(1); }
 [data-lit="true"] .lit-glow { opacity: 1; }
@@ -154,6 +174,58 @@ html.custom-cursor * {
   50% { transform: translateY(3px); }
 }
 .group:hover .dl-arrow { animation: drop 0.9s ease-in-out infinite; }
+
+/* Spotlight: a soft accent light that follows the mouse over a card.
+   useSpotlight.js sets --mx / --my; the glow sits between the card's
+   background and its content (isolation + z-index -1). */
+@layer components {
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-gold) 16%, transparent), transparent 70%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before { opacity: 1; }
+}
+
+/* Tech-stack marquee: the list is rendered twice and slides by half its width */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Floating particles behind the hero */
+@keyframes float-drift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(var(--dx), calc(var(--dy) * -1)); }
+  50% { transform: translate(calc(var(--dx) * -0.6), var(--dy)); }
+  75% { transform: translate(calc(var(--dx) * 0.4), calc(var(--dy) * 0.5)); }
+}
+@keyframes twinkle { 50% { opacity: 0.25; } }
+.particle {
+  animation: float-drift var(--dur) ease-in-out var(--delay) infinite,
+             twinkle calc(var(--dur) / 3) ease-in-out var(--delay) infinite;
+}
+.particle-push { transition: transform 0.9s cubic-bezier(.22,1,.36,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .particle { animation: none; }
+  .spotlight::before { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .ring-spin, .caret { animation: none; }

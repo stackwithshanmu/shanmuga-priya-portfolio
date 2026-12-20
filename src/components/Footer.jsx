@@ -27,7 +27,7 @@ export default function Footer() {
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-colors hover:border-coral hover:bg-coral hover:text-navy"
+                className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-colors hover:border-gold hover:bg-gold hover:text-plum"
               >
                 <Icon size={18} />
               </a>
@@ -39,7 +39,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={() => scrollToId('top')}
-            className="group inline-flex h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-semibold text-ink transition-colors hover:border-coral hover:text-accent"
+            className="group inline-flex h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-semibold text-ink transition-colors hover:border-gold hover:text-accent"
           >
             Back to top <ArrowUp size={16} className="transition-transform group-hover:-translate-y-0.5" />
           </button>

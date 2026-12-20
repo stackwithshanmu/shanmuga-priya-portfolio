@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 export default function Preloader() {
   return (
     <motion.div
-      className="fixed inset-0 z-[90] grid place-items-center bg-navy-deep"
+      className="fixed inset-0 z-[90] grid place-items-center bg-plum-deep"
       initial={{ y: 0 }}
       exit={{ y: '-100%', transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } }}
       role="status"
@@ -17,18 +17,18 @@ export default function Preloader() {
             x="100" y="92" textAnchor="middle"
             className="draw-text"
             style={{ fontFamily: 'Fraunces, Georgia, serif', fontStyle: 'italic', fontWeight: 600, fontSize: 100 }}
-            fill="#F4EDED" stroke="#FF6B5B" strokeWidth="1.6"
+            fill="var(--color-pearl)" stroke="var(--color-gold)" strokeWidth="1.6"
           >
             SP
           </text>
         </svg>
         <motion.div
-          className="h-px w-40 origin-left bg-coral"
+          className="h-px w-40 origin-left bg-gold"
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1] }}
         />
-        <p className="font-mono text-xs text-cream/60">loading portfolio…</p>
+        <p className="font-mono text-xs text-pearl/60">loading portfolio…</p>
       </div>
     </motion.div>
   )

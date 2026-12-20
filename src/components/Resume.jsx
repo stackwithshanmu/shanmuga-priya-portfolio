@@ -21,21 +21,21 @@ function DrawnPage() {
   return (
     <div className="flex h-full flex-col p-7">
       <div className="flex items-center gap-3">
-        <div className="grid h-12 w-12 place-items-center rounded-full bg-navy font-display text-base italic text-cream">{profile.initials}</div>
+        <div className="grid h-12 w-12 place-items-center rounded-full bg-plum font-display text-base italic text-pearl">{profile.initials}</div>
         <div className="space-y-1.5">
-          <div className="h-3 w-32 rounded bg-navy" />
-          <div className="h-2 w-20 rounded bg-coral" />
+          <div className="h-3 w-32 rounded bg-plum" />
+          <div className="h-2 w-20 rounded bg-gold" />
         </div>
       </div>
       {[0, 1, 2, 3].map((b) => (
         <div key={b} className="mt-7 space-y-2">
-          <div className="h-2 w-16 rounded bg-navy/70" />
-          <div className="h-1.5 w-full rounded bg-navy/15" />
-          <div className="h-1.5 w-11/12 rounded bg-navy/15" />
-          <div className="h-1.5 w-4/5 rounded bg-navy/15" />
+          <div className="h-2 w-16 rounded bg-plum/70" />
+          <div className="h-1.5 w-full rounded bg-plum/15" />
+          <div className="h-1.5 w-11/12 rounded bg-plum/15" />
+          <div className="h-1.5 w-4/5 rounded bg-plum/15" />
         </div>
       ))}
-      <p className="mt-auto text-center font-mono text-[11px] text-navy/50">preview appears when the PDF is added</p>
+      <p className="mt-auto text-center font-mono text-[11px] text-plum/50">preview appears when the PDF is added</p>
     </div>
   )
 }
@@ -57,15 +57,15 @@ function PaperPreview() {
 
   return (
     <div className="relative mx-auto w-full max-w-[460px]" style={{ perspective: 1200 }}>
-      {/* coral sheet behind */}
-      <div className="absolute inset-0 translate-x-4 translate-y-5 rotate-3 rounded-2xl bg-coral/70" aria-hidden="true" />
+      {/* gold sheet behind */}
+      <div className="absolute inset-0 translate-x-4 translate-y-5 rotate-3 rounded-2xl bg-gold/70" aria-hidden="true" />
       <motion.div
         initial={{ opacity: 0, y: 40, rotate: -8 }}
         whileInView={{ opacity: 1, y: 0, rotate: -3 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         whileHover={reduce ? undefined : { rotate: 0, y: -12, scale: 1.01 }}
-        className="relative aspect-[1/1.414] overflow-hidden rounded-2xl bg-cream shadow-2xl shadow-navy-deep/40 ring-1 ring-navy/10"
+        className="relative aspect-[1/1.414] overflow-hidden rounded-2xl bg-pearl shadow-2xl shadow-plum-deep/40 ring-1 ring-plum/10"
       >
         {/* desktop: live PDF */}
         <div className="hidden h-full lg:block">
@@ -117,7 +117,7 @@ function SummaryCard() {
       <ul className="mt-5 space-y-5">
         {rows.map(({ Icon, label, value, extra }) => (
           <li key={label} className="flex gap-4">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-coral/15 text-accent"><Icon size={20} aria-hidden="true" /></span>
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold/15 text-accent"><Icon size={20} aria-hidden="true" /></span>
             <div>
               <p className="font-mono text-xs text-muted">{label}</p>
               <p className="font-semibold text-ink">{value}</p>
@@ -126,7 +126,7 @@ function SummaryCard() {
           </li>
         ))}
         <li className="flex gap-4">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-coral/15 text-accent"><Sparkles size={20} aria-hidden="true" /></span>
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold/15 text-accent"><Sparkles size={20} aria-hidden="true" /></span>
           <div>
             <p className="font-mono text-xs text-muted">Top skills</p>
             <ul className="mt-2 flex flex-wrap gap-2">
@@ -159,12 +159,12 @@ export default function Resume() {
             <Reveal><SummaryCard /></Reveal>
             <Reveal delay={0.15} className="mt-8 flex flex-wrap gap-4">
               <Magnetic>
-                <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="inline-flex h-13 items-center gap-2 rounded-full bg-coral px-7 font-semibold text-navy shadow-lg shadow-coral/25">
+                <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="inline-flex h-13 items-center gap-2 rounded-full bg-gold px-7 font-semibold text-plum shadow-lg shadow-gold/25">
                   <Eye size={18} /> View Full Resume
                 </a>
               </Magnetic>
               <Magnetic>
-                <a href={profile.resume} download={profile.resumeFileName} className="group inline-flex h-13 items-center gap-2 rounded-full border border-ink/30 px-7 font-semibold text-ink transition-colors hover:border-coral hover:text-accent">
+                <a href={profile.resume} download={profile.resumeFileName} className="group inline-flex h-13 items-center gap-2 rounded-full border border-ink/30 px-7 font-semibold text-ink transition-colors hover:border-gold hover:text-accent">
                   <DownloadIcon /> Download Resume
                 </a>
               </Magnetic>

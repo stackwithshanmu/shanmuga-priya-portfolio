@@ -9,15 +9,15 @@ import ProjectMockup from './ui/ProjectMockup'
 import { getLenis } from '../lib/scroll'
 
 const EASE = [0.22, 1, 0.36, 1]
-const MOCKUP_BG = { background: 'radial-gradient(110% 90% at 85% 0%, rgb(255 107 91 / 0.32), transparent 60%), #14213D' }
+const MOCKUP_BG = { background: 'radial-gradient(110% 90% at 85% 0%, color-mix(in srgb, var(--color-gold) 32%, transparent), transparent 60%), var(--color-plum)' }
 
 // A link of '#' is treated as "coming soon": shown, but not clickable.
 function ProjectLink({ href, children, primary }) {
   if (!href) return null
   const placeholder = href === '#'
   const style = primary
-    ? 'bg-coral text-navy hover:-translate-y-0.5 hover:shadow-lg hover:shadow-coral/30'
-    : 'border border-line text-ink hover:border-coral hover:text-accent'
+    ? 'bg-gold text-plum hover:-translate-y-0.5 hover:shadow-lg hover:shadow-gold/30'
+    : 'border border-line text-ink hover:border-gold hover:text-accent'
   return (
     <a
       href={href}
@@ -43,10 +43,10 @@ function Media({ project }) {
 
 function OngoingBadge() {
   return (
-    <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-coral/50 bg-coral/10 px-3 py-1 font-mono text-xs text-accent">
+    <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-3 py-1 font-mono text-xs text-accent">
       <span className="relative flex h-2 w-2" aria-hidden="true">
-        <span className="absolute h-full w-full animate-ping rounded-full bg-coral opacity-70 motion-reduce:animate-none" />
-        <span className="relative h-2 w-2 rounded-full bg-coral" />
+        <span className="absolute h-full w-full animate-ping rounded-full bg-gold opacity-70 motion-reduce:animate-none" />
+        <span className="relative h-2 w-2 rounded-full bg-gold" />
       </span>
       Ongoing project
     </p>
@@ -78,7 +78,7 @@ function ProjectCard({ project, index, onOpen }) {
           aria-label={`${project.title}: open details`}
           onClick={() => onOpen(project)}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(project) } }}
-          className="group grid cursor-pointer overflow-hidden rounded-[28px] border border-line bg-bg transition-colors duration-500 hover:border-coral/50 lg:grid-cols-[1.05fr_1fr]"
+          className="spotlight group grid cursor-pointer overflow-hidden rounded-[28px] border border-line bg-bg transition-colors duration-500 hover:border-gold/50 lg:grid-cols-[1.05fr_1fr]"
         >
           <div className={`relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[380px] ${fromLeft ? '' : 'lg:order-2'}`} style={MOCKUP_BG}>
             <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]">
@@ -86,7 +86,7 @@ function ProjectCard({ project, index, onOpen }) {
             </div>
             <div className="absolute bottom-4 left-4 flex gap-2">
               {project.categories.map((c) => (
-                <span key={c} className="rounded-full border border-cream/20 bg-navy/80 px-3 py-1 font-mono text-xs text-cream backdrop-blur-md">{c}</span>
+                <span key={c} className="rounded-full border border-pearl/20 bg-plum/80 px-3 py-1 font-mono text-xs text-pearl backdrop-blur-md">{c}</span>
               ))}
             </div>
           </div>
@@ -105,7 +105,7 @@ function ProjectCard({ project, index, onOpen }) {
             </ul>
 
             <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
-              <span className="inline-flex h-11 items-center gap-2 rounded-full bg-coral px-5 text-sm font-semibold text-navy transition-transform group-hover:-translate-y-0.5">
+              <span className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-plum transition-transform group-hover:-translate-y-0.5">
                 View details <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
               <ProjectLink href={project.github}><FaGithub size={16} /> GitHub</ProjectLink>
@@ -158,7 +158,7 @@ function ProjectModal({ project, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      <div className="absolute inset-0 bg-navy-deep/80 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-plum-deep/80 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
       <motion.div
         ref={panelRef}
         role="dialog"
@@ -178,7 +178,7 @@ function ProjectModal({ project, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-navy/80 text-cream backdrop-blur-md transition-colors hover:bg-coral hover:text-navy"
+            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-plum/80 text-pearl backdrop-blur-md transition-colors hover:bg-gold hover:text-plum"
           >
             <X size={20} />
           </button>
@@ -250,10 +250,10 @@ export default function Projects() {
                   type="button"
                   onClick={() => setFilter(f)}
                   aria-pressed={filter === f}
-                  className={`relative h-11 rounded-full px-5 text-sm font-semibold transition-colors ${filter === f ? 'text-navy' : 'text-muted hover:text-ink'}`}
+                  className={`relative h-11 rounded-full px-5 text-sm font-semibold transition-colors ${filter === f ? 'text-plum' : 'text-muted hover:text-ink'}`}
                 >
                   {filter === f && (
-                    <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-coral" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
+                    <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-gold" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
                   )}
                   <span className="relative">{f}</span>
                 </button>

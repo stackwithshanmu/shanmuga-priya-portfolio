@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 
 /**
- * Scroll journey: a dashed coral "road" winds down the page through every
+ * Scroll journey: a dashed gold "road" winds down the page through every
  * section and a paper plane flies along it as you scroll.
  *  - Wide screens (≥1280px): the road weaves between the left and right margins.
  *  - Narrower screens: a straight line on the left edge.
@@ -198,13 +198,13 @@ function JourneyInner({ wrapperRef }) {
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
       <svg width={geo.w} height={geo.h} className="absolute left-0 top-0">
         {/* road ahead: faint + dashed */}
-        <path d={geo.d} fill="none" stroke="#FF6B5B" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="6 9" strokeLinecap="round" />
-        {/* road travelled: solid coral */}
+        <path d={geo.d} fill="none" className="stroke-gold" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="6 9" strokeLinecap="round" />
+        {/* road travelled: solid gold */}
         <motion.path
           ref={pathRef}
           d={geo.d}
           fill="none"
-          stroke="#FF6B5B"
+          className="stroke-gold"
           strokeWidth="2"
           strokeLinecap="round"
           strokeDasharray={`${geo.total} ${geo.total}`}
@@ -215,11 +215,11 @@ function JourneyInner({ wrapperRef }) {
       {/* the paper plane */}
       <motion.div className="absolute left-0 top-0 will-change-transform" style={{ x: px, y: py }}>
         {/* soft glow (a gradient, not a filter, so it stays cheap on phones) */}
-        <span className="absolute -left-6 -top-6 h-12 w-12 rounded-full" style={{ background: 'radial-gradient(closest-side, rgb(255 107 91 / 0.45), transparent)' }} />
+        <span className="absolute -left-6 -top-6 h-12 w-12 rounded-full" style={{ background: 'radial-gradient(closest-side, color-mix(in srgb, var(--color-gold) 45%, transparent), transparent)' }} />
         <motion.div style={{ rotate: rot }} className="relative -ml-3.5 -mt-3.5 h-7 w-7">
           <svg viewBox="0 0 24 24" className="h-7 w-7">
-            <path d="M22 12 L2 3 L6.5 12 L2 21 Z" fill="#FF6B5B" stroke="#14213D" strokeWidth="1" strokeLinejoin="round" />
-            <path d="M22 12 L6.5 12" stroke="#14213D" strokeWidth="1" strokeLinecap="round" />
+            <path d="M22 12 L2 3 L6.5 12 L2 21 Z" className="fill-gold stroke-plum" strokeWidth="1" strokeLinejoin="round" />
+            <path d="M22 12 L6.5 12" className="stroke-plum" strokeWidth="1" strokeLinecap="round" />
           </svg>
         </motion.div>
       </motion.div>

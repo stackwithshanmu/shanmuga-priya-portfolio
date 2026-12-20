@@ -1,3 +1,4 @@
+import Particles from './ui/Particles'
 import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { ArrowDown, Download } from 'lucide-react'
@@ -95,9 +96,10 @@ function HeroBackground({ mx, my }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="dot-grid absolute inset-0 opacity-70" />
+      <Particles />
       <motion.div style={{ x: x1, y: y1 }} className="absolute -right-[10%] -top-[15%] h-[70vmax] w-[70vmax]">
         <motion.div {...loop(60, 40, 18)} className="h-full w-full rounded-full"
-          style={{ background: 'radial-gradient(circle at center, rgb(255 107 91 / 0.30), rgb(255 107 91 / 0.08) 40%, transparent 65%)' }} />
+          style={{ background: 'radial-gradient(circle at center, color-mix(in srgb, var(--color-gold) 30%, transparent), color-mix(in srgb, var(--color-gold) 8%, transparent) 40%, transparent 65%)' }} />
       </motion.div>
       <motion.div style={{ x: x2, y: y2 }} className="absolute -bottom-[25%] -left-[15%] h-[60vmax] w-[60vmax]">
         <motion.div {...loop(-50, 50, 22)} className="h-full w-full rounded-full"
@@ -105,7 +107,7 @@ function HeroBackground({ mx, my }) {
       </motion.div>
       <motion.div style={{ x: x2, y: y1 }} className="absolute left-[30%] top-[20%] h-[35vmax] w-[35vmax]">
         <motion.div {...loop(40, -30, 15)} className="h-full w-full rounded-full"
-          style={{ background: 'radial-gradient(circle at center, rgb(255 107 91 / 0.12), transparent 60%)' }} />
+          style={{ background: 'radial-gradient(circle at center, color-mix(in srgb, var(--color-orchid) 16%, transparent), transparent 60%)' }} />
       </motion.div>
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
     </div>
@@ -131,16 +133,16 @@ function Sparkle({ size, cluster }) {
   )
 }
 
-// cream sparkles vanish on the light background, so they turn deep coral there
-const CREAM = 'text-coral-deep dark:text-cream'
+// pearl sparkles vanish on the light background, so they turn deep gold there
+const PEARL = 'text-gold-deep dark:text-pearl'
 // placed on the card's edges and corners so they never cover the face
 const sparkles = [
-  { pos: '-left-[5%] -top-[4%]', size: 34, color: 'text-coral', cluster: true, dur: 2.6, delay: 0.2 },
-  { pos: '-right-[4%] top-[4%]', size: 22, color: CREAM, dur: 2.2, delay: 1.1, spin: true },
-  { pos: '-left-[5%] top-[52%]', size: 18, color: CREAM, dur: 2.9, delay: 0.6 },
-  { pos: '-left-[3%] -bottom-[3%]', size: 26, color: 'text-coral', dur: 2.4, delay: 1.6, spin: true },
-  { pos: '-right-[5%] bottom-[8%]', size: 30, color: CREAM, cluster: true, dur: 2.8, delay: 0.9 },
-  { pos: 'right-[18%] -top-[6%]', size: 14, color: 'text-coral', dur: 2.1, delay: 1.9 },
+  { pos: '-left-[5%] -top-[4%]', size: 34, color: 'text-gold', cluster: true, dur: 2.6, delay: 0.2 },
+  { pos: '-right-[4%] top-[4%]', size: 22, color: PEARL, dur: 2.2, delay: 1.1, spin: true },
+  { pos: '-left-[5%] top-[52%]', size: 18, color: PEARL, dur: 2.9, delay: 0.6 },
+  { pos: '-left-[3%] -bottom-[3%]', size: 26, color: 'text-gold', dur: 2.4, delay: 1.6, spin: true },
+  { pos: '-right-[5%] bottom-[8%]', size: 30, color: PEARL, cluster: true, dur: 2.8, delay: 0.9 },
+  { pos: 'right-[18%] -top-[6%]', size: 14, color: 'text-gold', dur: 2.1, delay: 1.9 },
 ]
 
 /* The original photo (background changed to white), shown whole in a rounded card */
@@ -157,7 +159,7 @@ function Portrait({ mx, my }) {
     <div className="relative mx-auto w-[min(90vw,100%)] max-w-[420px]">
       <motion.div style={reduce ? undefined : { x: cardX, y: cardY }}>
         <motion.div
-          className="relative aspect-[873/1140] overflow-hidden rounded-[32px] border border-line bg-white shadow-[0_30px_60px_-24px_rgba(20,33,61,0.35)] dark:shadow-[0_34px_64px_-24px_rgba(0,0,0,0.65)]"
+          className="relative aspect-[873/1140] overflow-hidden rounded-[32px] border border-line bg-white shadow-[0_30px_60px_-24px_rgba(28,18,51,0.35)] dark:shadow-[0_34px_64px_-24px_rgba(0,0,0,0.65)]"
           initial={{ opacity: 0, scale: 0.92, y: 40 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
@@ -176,8 +178,8 @@ function Portrait({ mx, my }) {
               />
             </picture>
           ) : (
-            <div className="grid h-full w-full place-items-center bg-gradient-to-br from-navy-soft to-navy-deep">
-              <span className="font-display text-8xl font-semibold italic text-cream/90">{profile.initials}</span>
+            <div className="grid h-full w-full place-items-center bg-gradient-to-br from-plum-soft to-plum-deep">
+              <span className="font-display text-8xl font-semibold italic text-pearl/90">{profile.initials}</span>
             </div>
           )}
         </motion.div>
@@ -255,14 +257,14 @@ export default function Hero() {
             className="mt-7 inline-flex min-h-[3rem] max-w-full items-center gap-3 rounded-xl border border-line bg-surface/70 px-4 py-2.5 font-mono text-[clamp(1rem,2.2vw,1.35rem)] text-ink backdrop-blur-sm"
           >
             <span className="flex gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-coral" />
+              <span className="h-2.5 w-2.5 rounded-full bg-gold" />
               <span className="h-2.5 w-2.5 rounded-full bg-ink/25" />
               <span className="h-2.5 w-2.5 rounded-full bg-ink/25" />
             </span>
             <span className="text-accent" aria-hidden="true">~$</span>
             <span className="sr-only">{profile.roles.join(', ')}</span>
             <span aria-hidden="true" className="whitespace-nowrap">{role}</span>
-            <span aria-hidden="true" className="caret -ml-2 inline-block h-[1.15em] w-[0.6em] bg-coral/80" />
+            <span aria-hidden="true" className="caret -ml-2 inline-block h-[1.15em] w-[0.6em] bg-gold/80" />
           </motion.div>
 
           <motion.p {...fade(after - 0.2)} className="mt-6 max-w-xl text-lg text-muted">{profile.intro}</motion.p>
@@ -272,7 +274,7 @@ export default function Hero() {
               <a
                 href="#projects"
                 onClick={(e) => { e.preventDefault(); scrollToId('projects') }}
-                className="group inline-flex h-13 items-center gap-2 rounded-full bg-coral px-7 font-semibold text-navy shadow-lg shadow-coral/25 transition-shadow hover:shadow-coral/40"
+                className="group inline-flex h-13 items-center gap-2 rounded-full bg-gold px-7 font-semibold text-plum shadow-lg shadow-gold/25 transition-shadow hover:shadow-gold/40"
               >
                 View Projects
                 <ArrowDown size={18} className="transition-transform group-hover:translate-y-0.5" />
@@ -282,7 +284,7 @@ export default function Hero() {
               <a
                 href={profile.resume}
                 download={profile.resumeFileName}
-                className="inline-flex h-13 items-center gap-2 rounded-full border border-ink/30 px-7 font-semibold text-ink transition-colors hover:border-coral hover:text-accent"
+                className="inline-flex h-13 items-center gap-2 rounded-full border border-ink/30 px-7 font-semibold text-ink transition-colors hover:border-gold hover:text-accent"
               >
                 <Download size={18} /> Download Resume
               </a>
@@ -298,7 +300,7 @@ export default function Hero() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${label} profile`}
-                    className="grid h-12 w-12 place-items-center rounded-full border border-line text-ink transition-colors hover:border-coral hover:bg-coral hover:text-navy"
+                    className="grid h-12 w-12 place-items-center rounded-full border border-line text-ink transition-colors hover:border-gold hover:bg-gold hover:text-plum"
                   >
                     <Icon size={19} />
                   </a>
@@ -326,7 +328,7 @@ export default function Hero() {
         scroll
         <span className="flex h-9 w-5 justify-center rounded-full border border-line pt-1.5">
           <motion.span
-            className="h-2 w-1 rounded-full bg-coral"
+            className="h-2 w-1 rounded-full bg-gold"
             animate={{ y: [0, 10, 0], opacity: [1, 0.2, 1] }}
             transition={{ duration: 1.8, repeat: Infinity }}
           />

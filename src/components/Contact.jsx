@@ -6,6 +6,7 @@ import { profile, socials, contactForm } from '../data/portfolio'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Magnetic from './ui/Magnetic'
+import { confettiBurst } from '../lib/confetti'
 
 const configured = contactForm.formspreeId && !contactForm.formspreeId.startsWith('YOUR_')
 
@@ -24,7 +25,7 @@ function Field({ id, label, type = 'text', textarea, value, onChange, error }) {
         required
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`w-full rounded-2xl border bg-bg px-4 py-3.5 text-base text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-coral focus:ring-2 focus:ring-coral/30 ${error ? 'border-coral' : 'border-line'} ${textarea ? 'resize-y' : ''}`}
+        className={`w-full rounded-2xl border bg-bg px-4 py-3.5 text-base text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-gold focus:ring-2 focus:ring-gold/30 ${error ? 'border-gold' : 'border-line'} ${textarea ? 'resize-y' : ''}`}
       />
       {error && <p id={`${id}-error`} className="mt-1.5 text-sm text-accent">{error}</p>}
     </div>
@@ -51,9 +52,15 @@ export default function Contact() {
     e.preventDefault()
     if (!validate()) return
 
+    // confetti from the Send button (read its position now: it is replaced
+    // by the thank-you note once the message is sent)
+    const btn = document.getElementById('send-btn')?.getBoundingClientRect()
+    const celebrate = () => btn && confettiBurst(btn.left + btn.width / 2, btn.top + btn.height / 2)
+
     // Not set up yet: open the visitor's email app with the message filled in
     if (!configured) {
       const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)
+      celebrate()
       window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent('Portfolio enquiry from ' + form.name)}&body=${body}`
       return
     }
@@ -67,6 +74,7 @@ export default function Contact() {
       })
       if (!res.ok) throw new Error('Request failed')
       setStatus('sent')
+      celebrate()
       setForm({ name: '', email: '', message: '' })
     } catch {
       setStatus('error')
@@ -96,9 +104,9 @@ export default function Contact() {
                   href={href}
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noopener noreferrer' : undefined}
-                  className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-coral/50"
+                  className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-gold/50"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-raised text-ink transition-colors group-hover:bg-coral group-hover:text-navy">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-raised text-ink transition-colors group-hover:bg-gold group-hover:text-plum">
                     <Icon size={20} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -130,7 +138,7 @@ export default function Contact() {
                     <CircleCheck size={56} className="mx-auto text-accent" aria-hidden="true" />
                     <h3 className="mt-5 text-3xl font-medium text-ink">Message sent!</h3>
                     <p className="mt-2 text-muted">Thanks for reaching out. I’ll get back to you soon.</p>
-                    <button type="button" onClick={() => setStatus('idle')} className="mt-6 h-11 rounded-full border border-line px-5 text-sm font-semibold text-ink hover:border-coral">
+                    <button type="button" onClick={() => setStatus('idle')} className="mt-6 h-11 rounded-full border border-line px-5 text-sm font-semibold text-ink hover:border-gold">
                       Send another
                     </button>
                   </div>
@@ -152,7 +160,7 @@ export default function Contact() {
                       id="send-btn"
                       type="submit"
                       disabled={status === 'sending'}
-                      className="inline-flex h-13 items-center gap-2 rounded-full bg-coral px-8 font-semibold text-navy shadow-lg shadow-coral/25 transition-opacity disabled:opacity-70"
+                      className="inline-flex h-13 items-center gap-2 rounded-full bg-gold px-8 font-semibold text-plum shadow-lg shadow-gold/25 transition-opacity disabled:opacity-70"
                     >
                       {status === 'sending' ? <LoaderCircle size={18} className="animate-spin" /> : <Send size={18} />}
                       {status === 'sending' ? 'Sending…' : 'Send message'}

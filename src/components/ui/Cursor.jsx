@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { useFinePointer } from '../../hooks/useFinePointer'
 
-// Coral dot + trailing ring. The ring grows over links and buttons.
+// Gold dot + trailing ring. The ring grows over links and buttons.
 // Only active with a mouse/trackpad and when motion is allowed.
 export default function Cursor() {
   const enabled = useFinePointer()
@@ -38,14 +38,14 @@ export default function Cursor() {
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[100]">
       {/* soft glow + ring */}
       <motion.div
-        className="absolute left-0 top-0 h-9 w-9 -ml-[18px] -mt-[18px] rounded-full border border-coral"
-        style={{ x: ringX, y: ringY, boxShadow: '0 0 24px 2px rgb(255 107 91 / 0.35)' }}
+        className="absolute left-0 top-0 h-9 w-9 -ml-[18px] -mt-[18px] rounded-full border border-gold"
+        style={{ x: ringX, y: ringY, boxShadow: '0 0 24px 2px color-mix(in srgb, var(--color-gold) 35%, transparent)' }}
         animate={{ scale: hover ? 1.8 : 1, opacity: visible ? (hover ? 0.9 : 0.6) : 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 22 }}
       />
       {/* dot */}
       <motion.div
-        className="absolute left-0 top-0 h-2 w-2 -ml-1 -mt-1 rounded-full bg-coral"
+        className="absolute left-0 top-0 h-2 w-2 -ml-1 -mt-1 rounded-full bg-gold"
         style={{ x, y }}
         animate={{ opacity: visible ? 1 : 0, scale: hover ? 0.5 : 1 }}
       />

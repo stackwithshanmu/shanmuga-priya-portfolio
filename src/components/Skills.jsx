@@ -13,7 +13,7 @@ function SkillCard({ group, index }) {
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.9, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
       style={{ transformPerspective: 1000, transformOrigin: 'top center' }}
-      className={`group/card relative rounded-3xl border border-line bg-surface p-6 transition-colors duration-500 hover:border-coral/40 sm:p-7 ${group.wide ? 'md:col-span-2' : ''} ${group.full ? 'md:col-span-2 lg:col-span-3' : ''}`}
+      className={`spotlight group/card relative rounded-3xl border border-line bg-surface p-6 transition-colors duration-500 hover:border-gold/40 sm:p-7 ${group.wide ? 'md:col-span-2' : ''} ${group.full ? 'md:col-span-2 lg:col-span-3' : ''}`}
     >
       <header className="mb-6 flex items-center justify-between gap-3">
         <h3 className="text-2xl font-medium text-ink">{group.title}</h3>
@@ -33,17 +33,17 @@ function SkillCard({ group, index }) {
               key={s.name}
               variants={fadeUpChild}
               tabIndex={0}
-              className="group relative flex items-center gap-3 rounded-xl border border-line bg-bg/60 px-3 py-2.5 transition-colors hover:border-coral/60 focus-visible:border-coral/60"
+              className="group relative flex items-center gap-3 rounded-xl border border-line bg-bg/60 px-3 py-2.5 transition-colors hover:border-gold/60 focus-visible:border-gold/60"
             >
-              {/* coral glow (fades in on hover) */}
-              <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-xl opacity-0 shadow-[0_0_22px_rgb(255_107_91/0.35)] transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
+              {/* gold glow (fades in on hover) */}
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-xl opacity-0 shadow-[0_0_22px_color-mix(in_srgb,var(--color-gold)_35%,transparent)] transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
               <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-raised text-ink transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-accent">
                 <Icon size={18} aria-hidden="true" />
               </span>
               <span className="relative text-sm font-medium leading-tight text-ink">{s.name}</span>
               {/* small progress bar that fills on hover (to `level`% if set) */}
               <span aria-hidden="true" className="absolute inset-x-3 bottom-1.5 h-[2px] overflow-hidden rounded-full bg-line opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                <span className="skill-bar block h-full rounded-full bg-coral" style={{ '--lvl': s.level ? s.level / 100 : 1 }} />
+                <span className="skill-bar block h-full rounded-full bg-gold" style={{ '--lvl': s.level ? s.level / 100 : 1 }} />
               </span>
             </motion.li>
           )
@@ -87,12 +87,12 @@ export default function Skills() {
               {currentlyLearning.map((s) => {
                 const Icon = getIcon(s.icon)
                 return (
-                  <motion.li key={s.name} variants={fadeUpChild} className="inline-flex items-center gap-2 rounded-full border border-dashed border-coral/60 px-4 py-2 text-sm text-ink">
+                  <motion.li key={s.name} variants={fadeUpChild} className="inline-flex items-center gap-2 rounded-full border border-dashed border-gold/60 px-4 py-2 text-sm text-ink">
                     <Icon size={15} className="text-accent" aria-hidden="true" />
                     {s.name}
                     <span className="relative ml-1 flex h-1.5 w-1.5" aria-hidden="true">
-                      <span className="absolute h-full w-full animate-ping rounded-full bg-coral opacity-70 motion-reduce:animate-none" />
-                      <span className="relative h-1.5 w-1.5 rounded-full bg-coral" />
+                      <span className="absolute h-full w-full animate-ping rounded-full bg-gold opacity-70 motion-reduce:animate-none" />
+                      <span className="relative h-1.5 w-1.5 rounded-full bg-gold" />
                     </span>
                   </motion.li>
                 )

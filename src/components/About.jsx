@@ -19,7 +19,7 @@ export default function About() {
 
           {/* Currently learning callout */}
           <Reveal delay={0.2} className="mt-9">
-            <div className="flex gap-4 rounded-2xl border border-coral/30 bg-coral/[0.07] p-5">
+            <div className="flex gap-4 rounded-2xl border border-gold/30 bg-gold/[0.07] p-5">
               <Sparkles className="mt-0.5 shrink-0 text-accent" size={22} aria-hidden="true" />
               <div>
                 <p className="font-mono text-xs text-accent">currently_learning()</p>
@@ -50,7 +50,7 @@ export default function About() {
               variants={fadeUpChild}
               className={`group relative overflow-hidden rounded-3xl border border-line bg-bg p-6 sm:p-8 ${i % 2 === 1 ? 'translate-y-8' : ''}`}
             >
-              <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-coral/10 transition-transform duration-700 group-hover:scale-150" aria-hidden="true" />
+              <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gold/10 transition-transform duration-700 group-hover:scale-150" aria-hidden="true" />
               <p className="relative font-display text-5xl font-medium text-accent sm:text-6xl">
                 <CountUp value={s.value} decimals={s.decimals || 0} suffix={s.suffix || ''} />
               </p>

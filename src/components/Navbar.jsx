@@ -4,10 +4,11 @@ import { Menu, Moon, Sun, X, FileText } from 'lucide-react'
 import { navLinks, profile } from '../data/portfolio'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { scrollToId, getLenis } from '../lib/scroll'
+import PaletteToggle from './ui/PaletteToggle'
 
 const ids = navLinks.map((l) => l.id)
 
-export default function Navbar({ theme, onToggleTheme }) {
+export default function Navbar({ theme, onToggleTheme, palette, onTogglePalette }) {
   const active = useActiveSection(ids)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -45,7 +46,7 @@ export default function Navbar({ theme, onToggleTheme }) {
       <nav aria-label="Main" className="container-x flex h-[72px] items-center gap-4 px-5 sm:px-8">
         {/* Logo */}
         <a href="#top" onClick={(e) => go(e, 'top')} className="group mr-auto flex items-center gap-3" aria-label={`${profile.name} — back to top`}>
-          <span className="grid h-10 w-10 place-items-center rounded-full border border-coral/70 font-display text-lg font-semibold italic text-ink transition-transform duration-500 group-hover:rotate-[-12deg]">
+          <span className="grid h-10 w-10 place-items-center rounded-full border border-gold/70 font-display text-lg font-semibold italic text-ink transition-transform duration-500 group-hover:rotate-[-12deg]">
             {profile.initials}
           </span>
         </a>
@@ -63,7 +64,7 @@ export default function Navbar({ theme, onToggleTheme }) {
                 {active === l.id && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-coral/15 ring-1 ring-coral/40"
+                    className="absolute inset-0 -z-10 rounded-full bg-gold/15 ring-1 ring-gold/40"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -73,11 +74,14 @@ export default function Navbar({ theme, onToggleTheme }) {
           ))}
         </ul>
 
+        {/* Palette switch (two clicks) */}
+        <PaletteToggle palette={palette} onToggle={onTogglePalette} />
+
         {/* Theme toggle */}
         <button
           type="button"
           onClick={onToggleTheme}
-          className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-colors hover:border-coral hover:text-accent"
+          className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-colors hover:border-gold hover:text-accent"
           aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -97,7 +101,7 @@ export default function Navbar({ theme, onToggleTheme }) {
         <a
           href="#resume"
           onClick={(e) => go(e, 'resume')}
-          className="hidden h-11 items-center gap-2 rounded-full bg-coral px-5 text-sm font-semibold text-navy transition-transform hover:-translate-y-0.5 sm:inline-flex"
+          className="hidden h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-plum transition-transform hover:-translate-y-0.5 sm:inline-flex"
         >
           <FileText size={16} /> Resume
         </a>
@@ -148,7 +152,7 @@ export default function Navbar({ theme, onToggleTheme }) {
                 <a
                   href="#resume"
                   onClick={(e) => go(e, 'resume')}
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-coral px-6 font-semibold text-navy"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-gold px-6 font-semibold text-plum"
                 >
                   <FileText size={18} /> Resume
                 </a>

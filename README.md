@@ -1,7 +1,7 @@
 # Shanmuga Priya S · Portfolio
 
 Personal portfolio built with **React + Vite**, **Tailwind CSS v4**, **Framer Motion** and **Lenis** smooth scrolling.
-Dark navy / cream / coral theme with a light-mode toggle, custom cursor, preloader, scroll-triggered animations and 3D tilt cards.
+Plum & Marigold colours, with a palette button in the navbar that fades the whole site to Ocean Navy & Mint (click it twice: once to preview, once to switch), plus a light-mode toggle. Custom cursor, preloader, scroll-triggered animations, 3D tilt cards, a mouse-following spotlight on cards, floating hero particles, a tech-stack marquee and confetti when a message is sent.
 
 ---
 
@@ -122,15 +122,18 @@ src/
   data/portfolio.js     ← all content
   components/           one component per section
     ui/                 Preloader, Cursor, Reveal, RevealText, Magnetic,
-                        TiltCard, CountUp, ProjectMockup, icons, ...
-  hooks/                theme, active section, pointer detection
+                        TiltCard, CountUp, ProjectMockup, Particles,
+                        TechMarquee, icons, ...
+  hooks/                theme, active section, pointer detection,
+                        colour palette, card spotlight
   lib/scroll.js         Lenis smooth-scroll helper
+  lib/confetti.js       confetti burst for the contact form
   App.jsx, main.jsx, index.css (theme colours + fonts)
 vercel.json                    Vercel config
 ```
 
 ## Accessibility and motion
 
-- Visitors who turn on "reduce motion" in their system settings get no preloader, smooth scrolling, cursor, tilt or parallax.
-- The custom cursor and tilt are turned off on touch devices.
-- There's a skip link, visible focus rings, and text contrast that meets WCAG AA in both themes. In light mode, coral text uses a deeper shade (`#B83A2C`) so it stays readable on cream.
+- Visitors who turn on "reduce motion" in their system settings get no preloader, smooth scrolling, cursor, tilt, parallax, particles, spotlight, marquee movement or confetti, and the palette switches instantly instead of fading.
+- The custom cursor, tilt, spotlight and particles are turned off on touch devices.
+- There's a skip link, visible focus rings, and text contrast that meets WCAG AA in both themes and both palettes, including mid-fade. In light mode, accent text uses a deeper shade (`#9A4A00` amber blending to `#0F6E63` teal) so it stays readable.

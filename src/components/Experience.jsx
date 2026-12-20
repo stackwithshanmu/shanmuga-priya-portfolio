@@ -7,7 +7,7 @@ import { staggerParent, fadeUpChild } from './ui/Reveal'
 
 export default function Experience() {
   const ref = useRef(null)
-  // the coral rail "draws" as the section scrolls past
+  // the gold rail "draws" as the section scrolls past
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 60%'] })
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 25 })
 
@@ -19,7 +19,7 @@ export default function Experience() {
         <div ref={ref} className="relative pl-10 sm:pl-14">
           {/* timeline rail */}
           <div className="absolute bottom-0 left-[15px] top-0 w-px bg-line sm:left-[23px]" aria-hidden="true" />
-          <motion.div style={{ scaleY }} className="absolute bottom-0 left-[15px] top-0 w-px origin-top bg-coral sm:left-[23px]" aria-hidden="true" />
+          <motion.div style={{ scaleY }} className="absolute bottom-0 left-[15px] top-0 w-px origin-top bg-gold sm:left-[23px]" aria-hidden="true" />
 
           <ol className="space-y-10">
             {experience.map((job) => (
@@ -31,7 +31,7 @@ export default function Experience() {
                   whileInView={{ scale: [0, 1.25, 1], opacity: 1 }}
                   viewport={{ once: true, margin: '0px 0px -40% 0px' }}
                   transition={{ duration: 0.6, ease: 'easeOut' }}
-                  className="absolute -left-10 top-7 grid h-8 w-8 place-items-center rounded-full border border-coral bg-bg text-accent shadow-[0_0_0_6px_var(--bg)] sm:-left-14 sm:h-12 sm:w-12"
+                  className="absolute -left-10 top-7 grid h-8 w-8 place-items-center rounded-full border border-gold bg-bg text-accent shadow-[0_0_0_6px_var(--bg)] sm:-left-14 sm:h-12 sm:w-12"
                   aria-hidden="true"
                 >
                   <Briefcase size={16} />
@@ -44,7 +44,7 @@ export default function Experience() {
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                   className="relative overflow-hidden rounded-3xl border border-line bg-surface p-6 sm:p-9"
                 >
-                  <div className="absolute -bottom-24 -right-24 h-56 w-56 rounded-full bg-coral/10" aria-hidden="true" />
+                  <div className="absolute -bottom-24 -right-24 h-56 w-56 rounded-full bg-gold/10" aria-hidden="true" />
                   <div className="relative flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <h3 className="text-3xl font-medium text-ink">{job.role}</h3>
@@ -65,7 +65,7 @@ export default function Experience() {
                   >
                     {job.points.map((p) => (
                       <motion.li key={p} variants={fadeUpChild} className="flex gap-3 text-ink">
-                        <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-coral" aria-hidden="true" />
+                        <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
                         {p}
                       </motion.li>
                     ))}

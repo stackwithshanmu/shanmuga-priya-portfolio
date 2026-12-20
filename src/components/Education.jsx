@@ -17,7 +17,7 @@ export default function Education() {
         <div ref={ref} className="relative mx-auto max-w-4xl">
           {/* centre line on md+, left line on mobile */}
           <div className="absolute bottom-0 left-4 top-0 w-px bg-line md:left-1/2" aria-hidden="true" />
-          <motion.div style={{ scaleY }} className="absolute bottom-0 left-4 top-0 w-px origin-top bg-coral md:left-1/2" aria-hidden="true" />
+          <motion.div style={{ scaleY }} className="absolute bottom-0 left-4 top-0 w-px origin-top bg-gold md:left-1/2" aria-hidden="true" />
 
           <ol className="space-y-12">
             {education.map((e, i) => {
@@ -30,7 +30,7 @@ export default function Education() {
                     whileInView={{ scale: [0, 1.3, 1], opacity: 1 }}
                     viewport={{ once: true, margin: '0px 0px -40% 0px' }}
                     transition={{ duration: 0.6, ease: 'easeOut' }}
-                    className="absolute left-4 top-6 z-10 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-full bg-coral text-navy ring-8 ring-surface md:left-1/2"
+                    className="absolute left-4 top-6 z-10 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-full bg-gold text-plum ring-8 ring-surface md:left-1/2"
                     aria-hidden="true"
                   >
                     <GraduationCap size={17} />
